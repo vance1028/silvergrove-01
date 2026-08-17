@@ -104,7 +104,7 @@ func (c *Coordinator) SubmitGuarantee(bookingID, guaranteeRef, actor string) err
 	if !ok {
 		return fmt.Errorf("%w: voyage %s", domain.ErrNotFound, b.VoyageID)
 	}
-	if !c.now().Before(voyage.GuaranteeDeadline()) {
+	if c.now().After(voyage.GuaranteeDeadline()) {
 		return fmt.Errorf("%w: guarantee deadline %s passed", domain.ErrDeadlinePassed, voyage.GuaranteeDeadline().Format(time.RFC3339))
 	}
 	if b.Status != domain.BookingPending {
